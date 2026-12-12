@@ -1,7 +1,7 @@
 # 2026-09-07 用户流程审查
 
 审查基线为 `15dd09e`（IPC v4 hard cut 与 stop recovery 已合入）。本文记录该次
-审查的证据和处理范围，不替代 FP 或当前行为文档。
+审查的证据和处理范围。当前行为请查阅实现和对应文档。
 
 ## 范围与依据
 
@@ -14,9 +14,9 @@ socket 执行停止、重启、迁移或安装。
 历史研究不是当前产品承诺。Core、store、protocol 和 runtime 的完整行为 suite
 用于回归验证；这不是对每个实现分支完成形式化验证或对全部 TUI 交互做过屏幕测试的声明。
 
-[FP-0001](../../../fps/FP-0001-structured-execution-kernel.md#兼容性) 明确切断 v3
+[FP-0001](https://github.com/zendev-lab/cue/blob/15dd09e8a7c4f230561e621b6a340e5380c5ec06/fps/FP-0001-structured-execution-kernel.md#兼容性) 明确切断 v3
 协议以及 session/schedule/resource/target 的内核兼容入口，但没有要求删除 `--fg`
-或改成默认前台。[FP-0000](../../../fps/FP-0000-governance.md#设计) 明确允许恢复
+或改成默认前台。[FP-0000](https://github.com/zendev-lab/cue/blob/15dd09e8a7c4f230561e621b6a340e5380c5ec06/fps/FP-0000-governance.md#设计) 明确允许恢复
 既有契约的缺陷修复不新增 FP。本次恢复启动行为，不修改执行代数或恢复 v3 codec。
 
 ## 本次修复

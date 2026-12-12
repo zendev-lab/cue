@@ -12,8 +12,8 @@ Cue 提供持久、可观察的本地结构化执行能力。每次执行具有�
 
 保留小而封闭的执行内核，通过可检查的 Composition 绑定存储、进程启动、工作目录与其他物理机制。每份可变状态都有明确的所有者，创建、共享、终止和失败恢复能被验证。
 
-会话、触发、重试、审批和资源策略不成为 ExecutionPlan 的隐式输入。需要由 Cue 提供的上层能力，应先通过 FP 说明边界、协议和生命周期，再连接到内核。 [执行级资源管理提案](fps/FP-0002-execution-resource-management.md) 是这一方向的设计记录，不代表当前版本已经提供资源管理。
+会话、触发、重试、审批和资源策略不成为 ExecutionPlan 的隐式输入。例如，[执行级资源扩展](docs/design/resources.md)由 daemon 负责准入和清理，资源分配不改变计划的逻辑含义。
 
 ## 文档边界
 
-本文描述方向，不定义新的技术契约或排期。精确语义由 [功能提案](fps/README.md) 记录，当前能力由实现和运行证据确认；[设计原则](PRINCIPLES.md) 用于讨论取舍。 [EVOLUTION.md](EVOLUTION.md) 保留项目起源和演进背景。
+[设计原则](PRINCIPLES.md)解释取舍，[架构](ARCHITECTURE.md)说明组件边界，[EVOLUTION.md](EVOLUTION.md)保留项目起源和演进背景。

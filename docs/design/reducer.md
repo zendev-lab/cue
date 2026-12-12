@@ -1,6 +1,6 @@
 # Cue execution reducer
 
-[FP-0001](../../fps/FP-0001-structured-execution-kernel.md) defines the public contract. The reducer is the only owner of branch selection, Scope propagation, cancellation, and the derived Execution state.
+The [Core reducer](../../crates/cue-core/src/kernel/execution.rs) is the only owner of branch selection, Scope propagation, cancellation, and the derived Execution state.
 
 Every Builtin and Run receives a stable StepId in plan preorder. `advance()` atomically sets eligible Pending leaves to Running, writes their input ScopeHash, and includes their IDs in `ExecutionTransition.runtime_steps`. Calling it again does not emit the same work. Runtime resolves each ID against the latest committed snapshot; no ready/cancel payload or external `mark_running()` phase exists.
 
