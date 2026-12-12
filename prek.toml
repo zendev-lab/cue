@@ -52,7 +52,7 @@ hooks = [
 ]
 
 [[repos]]
-repo = "https://github.com/asamarts/alint-pre-commit"
+repo = "https://github.com/zeropier/alint-pre-commit"
 rev = "v0.20.0"
 hooks = [{ id = "alint", stages = ["pre-commit"] }]
 
