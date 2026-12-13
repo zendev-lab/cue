@@ -126,8 +126,6 @@ jobs:
         include:
           - label: linux-x86_64
             runner: ubuntu-latest
-          - label: macos-x86_64
-            runner: macos-15-intel
           - label: macos-arm64
             runner: macos-15
     steps:
