@@ -80,14 +80,18 @@ async fn errors_and_retained_output_are_visible_through_installed_command_shapes
         "{builtin:?}"
     );
 
-    let large = fixture
-        .run(
-            CLIENT,
-            &["exec", ":run(pty=false) /usr/bin/printf %1048640s x"],
-        )
-        .await;
+    let mut payload = vec![b'x'; 1024 * 1024 + 64];
+    payload[..64].fill(b'p');
+    let payload_path = fixture.root.join("retained-output.txt");
+    std::fs::write(&payload_path, &payload).unwrap();
+    let command = format!(":run(pty=false) cat {}", payload_path.display());
+    let large = fixture.run(CLIENT, &["exec", &command]).await;
     assert!(large.status.success(), "{large:?}");
     assert_eq!(large.stdout.len(), 1024 * 1024);
+    assert!(
+        large.stdout.as_slice() == &payload[64..],
+        "retained stdout must be the suffix"
+    );
     assert!(
         String::from_utf8_lossy(&large.stderr).contains("truncated; first retained byte is 64")
     );
