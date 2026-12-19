@@ -6,6 +6,8 @@ Cue deliberately does not own session cursors, schedules, automatic retry, appro
 
 ## Quick start
 
+On macOS, Cue supports Apple Silicon only. Intel Mac wheels are not built or published.
+
 Install the Python distribution (the command names remain Cue):
 
 ```bash

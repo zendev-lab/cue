@@ -1,5 +1,5 @@
 [workspace]
-pr_name = "🔖 release: v{{ version }}"
+pr_name = "🔧 chore(release): v{{ version }}"
 release_always = false
 publish = false
 git_only = true
