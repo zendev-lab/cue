@@ -2,6 +2,7 @@
 
 use std::fs::File;
 use std::io::{Read as _, Write as _};
+use std::num::NonZeroU16;
 use std::os::fd::{AsRawFd as _, FromRawFd as _};
 use std::os::unix::process::CommandExt as _;
 use std::path::PathBuf;
@@ -87,11 +88,14 @@ struct Ui {
 }
 impl Ui {
     fn start(fixture: &Fixture) -> Self {
+        const ROWS: NonZeroU16 = NonZeroU16::new(30).unwrap();
+        const COLS: NonZeroU16 = NonZeroU16::new(100).unwrap();
+
         let mut master = -1;
         let mut slave = -1;
         let mut size = libc::winsize {
-            ws_row: 30,
-            ws_col: 100,
+            ws_row: ROWS.get(),
+            ws_col: COLS.get(),
             ws_xpixel: 0,
             ws_ypixel: 0,
         };
@@ -136,7 +140,7 @@ impl Ui {
             child,
             master,
             _slave: slave,
-            parser: vt100::Parser::new(30, 100, 0),
+            parser: vt100::Parser::new(ROWS, COLS, 0),
         }
     }
     fn pump(&mut self) {
