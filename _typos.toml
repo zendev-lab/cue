@@ -6,6 +6,8 @@ extend-ignore-re = [
 ]
 
 [default.extend-words]
+# Tool names
+arbitre = "arbitre"
 # Cue specific terms
 cued = "cued"
 cron = "cron"
