@@ -1,6 +1,6 @@
 # Cue execution kernel
 
-This document describes the closed execution foundation. [FP-0001](../../fps/FP-0001-structured-execution-kernel.md) owns the public contract; later stack layers implement its reducer, protocol, storage, runtime, and clients.
+[ExecutionPlan and ExecutionSpec](../../crates/cue-core/src/kernel/plan.rs) define the closed execution model. The [reducer](reducer.md) applies it to individual Steps.
 
 ## Product boundary
 
