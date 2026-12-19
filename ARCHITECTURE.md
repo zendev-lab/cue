@@ -18,8 +18,6 @@ Language syntax, session state, schedules, retries, resource policy, approvals, 
 
 There is no IPC v3 implementation or dual stack. The only legacy behavior is read-only archival of the old database before the v4 store opens.
 
-Start with the [design index](docs/design/README.md) and [project direction](VISION.md) and [design principles](PRINCIPLES.md).
-
-[FP-0001](fps/FP-0001-structured-execution-kernel.md) owns the normative contract.
+Start with the [design index](docs/design/README.md) for component responsibilities. The [project direction](VISION.md) and [design principles](PRINCIPLES.md) explain the trade-offs.
 
 `cue-resources` is a built-in Composition extension with independent SQLite tables. Generic IPC extension dispatch, atomic submission effects, admission, and background cleanup remain host mechanisms. Resource types never enter Core, protocol variants, or runtime policy. Physical environment contributions flow through SpawnContext after logical environment construction.
