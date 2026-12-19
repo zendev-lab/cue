@@ -6,6 +6,8 @@ Cue deliberately does not own session cursors, schedules, automatic retry, appro
 
 ## Quick start
 
+On macOS, Cue supports Apple Silicon only. Intel Mac wheels are not built or published.
+
 Install the Python distribution (the command names remain Cue):
 
 ```bash
@@ -131,8 +133,6 @@ Cue passes `$VAR` and `~` literally when they reach Cue source; it does not perf
 - `cue-cli`: installed command aggregator and extension dispatch.
 
 Development gates:
-
-Changes to Cue's public contracts start with a numbered [Feature Proposal](fps/README.md). Candidate proposals live directly in `fps/`; there is no separate drafts directory.
 
 ```bash
 just check

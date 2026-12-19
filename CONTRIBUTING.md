@@ -1,12 +1,10 @@
 # 贡献指南
 
-本仓库维护 Cue 实现与功能提案。协作规则见 [AGENTS.md](AGENTS.md)，提案流程以 [FP-0000](fps/FP-0000-governance.md) 为准。
-
 ## 设计变更
 
-改变公开契约前使用 [FP 模板](templates/fp.md) 提交独立提案 PR。候选直接放在 `fps/`；不增加单独的草案目录或采纳状态。实现 PR 关联对应提案，并分别提供验证证据。
+直接在 PR 中说明改动的动机和取舍。改变公开行为时，在同一份 PR 中提交实现、覆盖该行为的测试和相关文档。涉及协议或持久化格式时，说明对现有客户端、daemon 和数据的影响。
 
-提案、提交和 PR 的语言与写作规则统一见 [AGENTS.md 的“写作与标题”](AGENTS.md#写作与标题)。代码标识与 zendev 语法按原样保留。
+协作和写作约定见 [AGENTS.md](AGENTS.md)。
 
 ## 本地准备
 
@@ -18,18 +16,9 @@
 uvx prek install
 ```
 
-变更提案或元数据后，直接使用最新版工具生成并检查索引：
-
-```shell
-uvx zendev-proposal check --fix
-uvx zendev-proposal check
-```
-
-仓库 hooks 的版本由 `prek.toml` 维护；提案索引格式由 `zendev.toml` 定义，以整数编号表示身份和关系，不额外生成格式化 id。流程、schema 和索引配置以 `zendev.toml` 与 `schemas/fp.schema.json` 为准；不引入另一份验证脚本或状态文件。
-
 ## 验证
 
-只修改文档时，对改动文件运行 `uvx prek run --files <文件列表>`，并检查 `git diff --check`。提案检查、链接和拼写均应通过；不把未来的功能验收写成已运行测试。
+只修改文档时，对改动文件运行 `uvx prek run --files <文件列表>`，并检查 `git diff --check`。
 
 实现变更按 [测试规范](docs/testing.md) 验证所影响的行为。仓库完整检查入口为：
 
@@ -45,9 +34,8 @@ uvx prek run --all-files
 提交和 PR 遵循 zendev profile，保留 emoji、type 和可选 scope；语言规则以 [AGENTS.md 的“写作与标题”](AGENTS.md#写作与标题) 为准。示例：
 
 ```text
-📝 docs(fp): propose execution-level resource management
 📝 docs(repo): add collaboration and contribution guides
 🐛 fix(client): correct wait command exit codes
 ```
 
-提案 PR 新增、修订、替代分别使用 `propose`、`revise`、`supersede`，不表示生命周期状态。使用 [仓库 PR 模板](.github/pull_request_template.md)，保留所需章节，说明问题、最终变更、必要影响及后续工作。正文不罗列本地测试情况、命令或 CI 状态；可选章节没有内容时省略。安全漏洞请私下报告，流程见 [SECURITY.md](SECURITY.md)。
+使用 [仓库 PR 模板](.github/pull_request_template.md)，保留所需章节，说明问题、最终变更、必要影响及后续工作。正文不罗列本地测试情况、命令或 CI 状态；可选章节没有内容时省略。安全漏洞请私下报告，流程见 [SECURITY.md](SECURITY.md)。
